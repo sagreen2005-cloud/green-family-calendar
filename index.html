@@ -15,7 +15,6 @@
       --mom: #f9a8d4;
       --dad: #93c5fd;
       --family: #86efac;
-      --meal: #fde68a;
       --chore: #c4b5fd;
       --quade: #bfdbfe;
       --grayson: #ddd6fe;
@@ -260,7 +259,6 @@
     .event-card.grayson, .simple-item.grayson { background: var(--grayson); }
     .event-card.easton, .simple-item.easton { background: var(--easton); }
     .event-card.reese, .simple-item.reese { background: var(--reese); }
-    .event-card.meal, .simple-item.meal { background: var(--meal); }
     .event-card.chore, .simple-item.chore { background: var(--chore); }
 
     .empty { color: #9ca3af; font-size: 13px; font-weight: 800; padding: 10px 4px; }
@@ -1157,7 +1155,15 @@
       .alert-popup-actions button { flex: 1; min-width: 140px; }
     }
 
-  </style>
+  
+/* Dashboard v2: responsive landscape-first layout */
+:root{--dash:#0a1322;--tile:#142338;--edge:#2b4058;--light:#e7edf5;--sub:#a9bbce}
+html,body{background:var(--dash)} .app{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;box-shadow:none;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 64px;background:var(--dash)}
+.sidebar{position:relative;inset:auto;height:auto;grid-row:2;flex-direction:row;justify-content:space-evenly;gap:4px;padding:4px 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--edge);background:#101e30;z-index:15;box-shadow:none}.sidebar .weather-box{display:none}.side-item{flex:1;width:auto;min-height:48px;color:var(--sub);font-size:11px}.side-item.active{background:#20425d;color:#9ee8ff;box-shadow:none}.main{grid-row:1;height:auto;min-height:0;padding:0;display:grid;grid-template-rows:minmax(0,1fr);background:var(--dash)}
+#dashboard{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px;color:var(--light);overflow:hidden}.dash-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.dash-brand{font-size:11px;letter-spacing:1.4px;color:#90d7ef;font-weight:800}.dash-clock{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.05}.dash-date{color:var(--sub);font-size:13px}.dash-weather{display:flex;align-items:center;gap:12px;cursor:pointer}.dash-current{font-size:24px;font-weight:bold;white-space:nowrap}.dash-forecast{display:flex;gap:12px}.dash-forecast div{text-align:center;font-size:12px;line-height:1.4;white-space:nowrap}.dash-forecast b{display:block;font-size:20px}.dash-forecast small{color:var(--sub)}.dash-body{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.4fr);gap:10px;min-height:0}.dash-right{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0}.dash-tile{background:var(--tile);border:1px solid var(--edge);border-radius:15px;min-height:0;min-width:0;overflow:hidden;color:var(--light)}.dash-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:800;padding:10px 12px;color:#b8ddf1}.dash-action{border:0;color:#91dfff;background:transparent;font-weight:bold;cursor:pointer;font-size:13px;min-height:44px;padding:4px 8px}.dash-schedule{display:flex;flex-direction:column}.dash-agenda{overflow:auto;min-height:0;flex:1;padding:0 10px 10px;scrollbar-width:thin}.dash-day{font-size:12px;font-weight:800;color:#a6c5e0;padding:9px 0 4px}.dash-event{display:grid;grid-template-columns:75px 1fr;gap:8px;background:#1c3047;border-radius:7px;margin:4px 0;padding:8px;border-left:4px solid var(--event-color,#93c5fd);font-size:13px;line-height:1.25}.dash-event small{color:var(--sub)}.dash-photo{position:relative;display:flex;flex-direction:column;cursor:pointer}.dash-photo img{width:100%;height:100%;min-height:0;object-fit:contain;position:absolute;inset:0;background:#0b1422}.photo-caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:bold;color:white}.photo-placeholder{margin:auto;text-align:center;color:var(--sub);padding:15px}.dash-kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 10px 10px}.dash-kid{background:#1b3047;border:0;border-radius:9px;color:var(--light);padding:8px 4px;cursor:pointer;text-align:center;min-width:0;font:inherit}.dash-avatar{width:36px;height:36px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;font-size:26px;line-height:36px}.dash-kid strong{display:block;font-size:14px}.dash-kid small{font-size:11px;color:var(--sub)}.dash-progress{height:5px;background:#31445a;border-radius:8px;overflow:hidden;margin:5px 4px}.dash-progress i{display:block;height:100%;background:#5bd49a}.dash-sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sport-card{padding:9px 11px;display:flex;gap:9px;align-items:center;text-decoration:none;min-height:72px;color:#fff;border:1px solid #88544c;border-radius:12px;background:#52232b}.sport-card.byu{background:#173866;border-color:#426da5}.sport-card img{width:42px;height:42px;object-fit:contain;flex:none}.sport-card strong{font-size:13px;display:block}.sport-card span{font-size:12px;display:block;line-height:1.3}.sport-card small{font-size:11px;color:#e6cfae}.sport-card .sport-score{font-size:19px;font-weight:bold}.dash-muted{color:var(--sub);font-size:13px;padding:10px}.dash-calendar .topbar,.dash-calendar .calendar-wrap{display:block}.dash-calendar .topbar{display:grid}.main:not(.dash-calendar)>.topbar,.main:not(.dash-calendar)>.calendar-wrap{display:none}.dash-calendar #dashboard{display:none}.main.dash-calendar{grid-template-rows:auto minmax(0,1fr)}.dash-calendar .topbar{min-height:0}.dash-calendar .controls{min-width:0;flex-wrap:wrap}.panel{z-index:40;inset:12px 12px 76px;max-width:1000px}.dash-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px}.dash-photo-grid img{width:100%;height:100px;object-fit:cover;border-radius:8px}.dash-photo-grid button{width:100%;padding:9px;border:0;border-radius:8px;cursor:pointer}.photo-screen{position:fixed;inset:0;background:#000;z-index:70;display:none;align-items:center;justify-content:center;cursor:pointer}.photo-screen.open{display:flex}.photo-screen img{width:100%;height:100%;object-fit:contain}.photo-screen span{position:absolute;bottom:15px;right:15px;color:white;background:#0009;padding:8px;border-radius:8px}.night-mode #dashboard,.night-mode .photo-screen{filter:brightness(.62)}.night-mode .sidebar{background:#0a1424}.night-mode .app{background:var(--dash)}body.night-mode::after{display:none}.person-pill img{width:25px;height:25px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}
+@media(max-height:650px) and (min-width:701px){#dashboard{padding:8px;gap:7px}.dash-title{padding:4px 10px}.dash-action{min-height:32px}.dash-clock{font-size:32px}.dash-kid{padding:4px}.dash-avatar{width:28px;height:28px;line-height:28px}.sport-card{min-height:60px;padding:5px 9px}.app{grid-template-rows:minmax(0,1fr) 54px}.side-item{min-height:44px}.dash-forecast{gap:7px}}
+@media(max-width:700px){.app{grid-template-rows:minmax(0,1fr) 65px}.sidebar{position:relative;inset:auto;width:100%;height:auto}.main{height:auto;padding:0}.side-item{min-width:0;font-size:10px}.side-item span:first-child{font-size:20px}#dashboard{display:block;overflow-y:auto;padding:10px}.dash-head{flex-wrap:wrap;margin-bottom:10px}.dash-weather{gap:8px;width:100%;justify-content:space-between}.dash-forecast{gap:6px}.dash-forecast div{font-size:10px}.dash-forecast b{font-size:16px}.dash-current{font-size:20px}.dash-body,.dash-right,.dash-sports{display:flex;flex-direction:column;gap:10px}.dash-agenda{max-height:340px}.dash-photo{height:220px}.dash-sports{margin-top:10px}.dash-kids{grid-template-columns:repeat(2,1fr)}.panel{inset:8px 8px 74px}.dash-calendar .controls{flex-wrap:nowrap;overflow:auto}.dash-calendar .calendar-wrap{overflow:hidden}.dash-calendar .topbar{display:grid}.dash-calendar .week-grid{height:100%}.weather-forecast-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 
 <body>
@@ -1170,16 +1176,18 @@
         <div class="weather-hint">5 Day</div>
       </div>
 
-      <button class="side-item active" id="calendarBtn"><span>📅</span><span>Calendar</span></button>
-      <button class="side-item" id="tasksBtn"><span>☑️</span><span>Tasks</span></button>
-      <button class="side-item" id="mealsBtn"><span>🍽️</span><span>Meals</span></button>
+      <button class="side-item active" id="homeBtn"><span>⌂</span><span>Home</span></button>
+      <button class="side-item" id="calendarBtn"><span>📅</span><span>Calendar</span></button>
       <button class="side-item" id="choresBtn"><span>🧹</span><span>Chores</span></button>
+      <button class="side-item" id="photosBtn"><span>▧</span><span>Photos</span></button>
       <button class="side-item" id="alertsBtn"><span>🚨</span><span>Alerts</span></button>
-      <button class="side-item" id="chatBtn"><span>💬</span><span>Chat</span></button>
       <button class="side-item" id="settingsBtn"><span>⚙️</span><span>Settings</span></button>
     </aside>
 
-    <main class="main">
+    <main class="main"><section id="dashboard" aria-label="Family dashboard">
+<header class="dash-head"><div><div class="dash-brand" id="dashBrand">GREEN FAMILY</div><div class="dash-clock" id="dashClock">--:--</div><div class="dash-date" id="dashDate"></div></div><div class="dash-weather" id="dashWeather" role="button" tabindex="0"><div><div class="dash-current" id="dashCurrent">--°F</div><div class="dash-date" id="dashLocation"></div></div><div class="dash-forecast" id="dashForecast"></div></div><button class="dash-action" id="dashFullscreen" title="Full screen">⛶</button></header>
+<div class="dash-body"><section class="dash-tile dash-schedule"><div class="dash-title">Upcoming schedule <button class="dash-action" id="expandCalendar">Expand ↗</button></div><div class="dash-agenda" id="dashAgenda" tabindex="0" role="button" aria-label="Open full calendar"></div></section><div class="dash-right"><section class="dash-tile dash-photo" id="dashPhoto" role="button" tabindex="0" aria-label="Open family photos"><div class="photo-placeholder">Family memories<br><small>Tap to import your photos</small></div><img id="dashPhotoImage" alt="Family memory" hidden><div class="photo-caption">Family memories <span id="dashPhotoCount"></span></div></section><section class="dash-tile"><div class="dash-title">Weekly chores <button class="dash-action" id="expandChores">Open ↗</button></div><div class="dash-kids" id="dashKids"></div></section></div></div>
+<section class="dash-sports" id="dashSports" aria-label="Favorite teams"></section></section>
       <header class="topbar">
         <div class="top-left">
           <div class="date-line">
@@ -1210,7 +1218,7 @@
     </main>
   </div>
 
-  <section class="panel" id="settingsPanel">
+  <section class="panel" id="photosPanel"><h2>Family photos</h2><p>Import pictures downloaded from Google Photos. Photos are resized and kept on this device, not published to GitHub or sent to Firebase. Import on each device you want to use.</p><div class="panel-actions"><button id="openGooglePhotos">Open Google Photos</button><button id="closePhotos">Close</button></div><label>Slideshow pictures</label><input type="file" id="photoFiles" accept="image/*" multiple><label>Profile picture for</label><select id="photoPerson"><option value="mom">Mom</option><option value="dad">Dad</option><option value="quade">Quade</option><option value="grayson">Grayson</option><option value="easton">Easton</option><option value="reese">Reese</option></select><input type="file" id="avatarFile" accept="image/*"><div class="panel-actions"><button id="removeAvatar">Remove selected profile photo</button><button id="playPhotos">Start slideshow</button></div><p id="photoStatus" role="status"></p><div id="photoGrid" class="dash-photo-grid"></div></section><div id="photoScreen" class="photo-screen" role="button" tabindex="0" aria-label="Exit slideshow"><img id="screenPhoto" alt="Family memory"><span>Tap to return</span></div><section class="panel" id="settingsPanel">
     <h2>Settings</h2>
     <p>Connect your Google Calendar API key and calendar IDs. Events are color-coded by email, calendar ID, or title prefix like <strong>Grayson:</strong>, <strong>Quade:</strong>, <strong>Easton:</strong>, <strong>Reese:</strong>, <strong>Scott:</strong>, or <strong>Robyn:</strong>.</p>
     <div class="form-grid">
@@ -1258,20 +1266,6 @@
     </div>
   </section>
 
-  <section class="panel" id="mealsPanel">
-    <h2>Meal Planning</h2>
-    <p>Add weekly dinners. These sync across devices through Firebase and auto-delete after 15 days.</p>
-    <div class="form-grid">
-      <div><label>Meal Date</label><input id="mealDateInput" type="date" /></div>
-      <div><label>Meal</label><input id="mealTextInput" placeholder="Tacos, spaghetti, leftovers..." /></div>
-    </div>
-    <div class="panel-actions">
-      <button id="addMealBtn">Add Meal</button>
-      <button id="closeMeals">Close</button>
-    </div>
-    <div class="simple-list" id="mealsList"></div>
-  </section>
-
   <section class="panel" id="appEventPanel">
     <h2>Add Calendar Event</h2>
     <p>This event stays inside the family command center and syncs across devices through Firebase. It does not add anything to Google Calendar.</p>
@@ -1290,22 +1284,6 @@
     </div>
     <div class="simple-list" id="appEventsList"></div>
   </section>
-
-  <section class="panel" id="tasksPanel">
-    <h2>Tasks & Chores</h2>
-    <p>Add chores or reminders. These sync across devices through Firebase and auto-delete after 15 days.</p>
-    <div class="form-grid">
-      <div><label>Assigned To</label><select id="taskPersonInput"><option>Mom</option><option>Dad</option><option>Quade</option><option>Grayson</option><option>Easton</option><option>Reese</option><option>Family</option></select></div>
-      <div><label>Task Date</label><input id="taskDateInput" type="date" /></div>
-      <div><label>Task</label><input id="taskTextInput" placeholder="Take trash out, clean room, pay bill..." /></div>
-    </div>
-    <div class="panel-actions">
-      <button id="addTaskBtn">Add Task</button>
-      <button id="closeTasks">Close</button>
-    </div>
-    <div class="simple-list" id="tasksList"></div>
-  </section>
-
 
   <section class="panel" id="choresPanel">
     <div class="kids-chore-header">
@@ -1431,19 +1409,6 @@ Grayson, Skim pool, 2026-05-27, daily, 2026-08-15"></textarea>
     <div class="simple-list" id="familyStatusList"></div>
   </section>
 
-  <section class="panel" id="chatPanel">
-    <h2>Family Chat</h2>
-    <p>Messages sync across devices in real time through Firebase.</p>
-    <div class="simple-list" id="chatMessagesList" style="max-height:55vh; overflow:auto;"></div>
-    <div class="form-grid" style="margin-top:12px;">
-      <div style="grid-column:1 / -1;"><label>Message</label><input id="chatMessageInput" placeholder="Type a family message..." /></div>
-    </div>
-    <div class="panel-actions">
-      <button id="sendChatMessageBtn">Send</button>
-      <button id="closeChatPanel">Close</button>
-    </div>
-  </section>
-
   <section class="panel" id="weatherPanel">
     <h2>5-Day Weather</h2>
     <p id="weatherPanelSummary">Forecast for your selected weather location.</p>
@@ -1562,12 +1527,9 @@ const auth = getAuth(firebaseApp);
       appEvents: [],
       importantAlerts: [],
       profiles: [],
-      chatMessages: [],
       currentProfile: localStorage.getItem("currentProfile") || "Dad",
       alertDismissedUntil: {},
       currentPopupAlertId: "",
-      meals: [],
-      tasks: [],
       chores: [],
       activeChoreKid: localStorage.getItem("activeChoreKid") || "Quade",
       activeChoreWeekStart: "",
@@ -1712,8 +1674,6 @@ const auth = getAuth(firebaseApp);
     window.openEventDetail = openEventDetail;
     window.deleteAppEvent = deleteAppEvent;
     window.deleteImportantAlert = deleteImportantAlert;
-    window.deleteMeal = deleteMeal;
-    window.deleteTask = deleteTask;
     window.deleteChore = deleteChore;
     window.toggleChoreDone = toggleChoreDone;
     window.approveChore = approveChore;
@@ -1851,8 +1811,8 @@ const auth = getAuth(firebaseApp);
     }
 
     function getPersonName(key) { return state.people.find(p => p.key === key)?.name || "Family"; }
-    function getPersonIcon(key) { if (key === "meal") return "🍽️"; if (key === "chore") return "☑️"; return state.people.find(p => p.key === key)?.icon || "🏠"; }
-    function getEventPersonLabel(event) { if (event.assignedTo) return event.assignedTo; if (event.person === "meal") return "Meal"; if (event.person === "chore") return "Task"; return getPersonName(event.person); }
+    function getPersonIcon(key) { if (key === "chore") return "☑️"; return state.people.find(p => p.key === key)?.icon || "🏠"; }
+    function getEventPersonLabel(event) { if (event.assignedTo) return event.assignedTo; if (event.person === "chore") return "Chore"; return getPersonName(event.person); }
 
     async function loadWeather() {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${state.latitude}&longitude=${state.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=${encodeURIComponent(state.timezone)}&forecast_days=5`;
@@ -1923,8 +1883,11 @@ const auth = getAuth(firebaseApp);
       }
 
       const allEvents = [];
-      const rangeStart = state.viewMode === "week" ? startOfWeek(state.selectedDate) : state.selectedDate;
-      const rangeEnd = state.viewMode === "week" ? addDays(startOfWeek(state.selectedDate), 7) : state.selectedDate;
+      const selectedStart = state.viewMode === "week" ? startOfWeek(state.selectedDate) : state.selectedDate;
+      const today = parseLocalDate(dateKeyInTimezone());
+      const rangeStart = new Date(Math.min(+selectedStart,+today));
+      const selectedEnd = state.viewMode === "week" ? addDays(startOfWeek(state.selectedDate), 6) : state.selectedDate;
+      const rangeEnd = new Date(Math.max(+selectedEnd,+addDays(today,6)));
 
       for (const calendarId of state.calendarIds) {
         const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`);
@@ -1938,7 +1901,7 @@ const auth = getAuth(firebaseApp);
           const response = await fetch(url);
           const data = await response.json();
           (data.items || []).forEach(item => {
-            const eventDate = new Date(item.start.dateTime || item.start.date);
+            const eventDate = new Date(item.start.dateTime || (item.start.date + "T00:00:00"));
             const summary = item.summary || "Untitled";
             const personKey = detectPersonFromText(summary, calendarId);
             allEvents.push({
@@ -1958,18 +1921,6 @@ const auth = getAuth(firebaseApp);
 
       state.events = allEvents;
       renderCalendar();
-    }
-
-    function getMealsForDay(day) {
-      return state.meals
-        .filter(m => m.date && sameDay(new Date(m.date + "T00:00:00"), day))
-        .map(m => ({ title: `Dinner: ${m.text} 🍽️`, person: "meal", date: day.toISOString(), start: "", end: "", allDay: true, source: "meal" }));
-    }
-
-    function getTasksForDay(day) {
-      return state.tasks
-        .filter(t => t.date && sameDay(new Date(t.date + "T00:00:00"), day))
-        .map(t => ({ title: `${t.person}: ${t.text} ☑️`, assignedTo: t.person, person: detectPersonFromText(t.person), date: day.toISOString(), start: "", end: "", allDay: true, source: "task" }));
     }
 
     function getAppEventsForDay(day) {
@@ -1995,12 +1946,7 @@ const auth = getAuth(firebaseApp);
       const noChores = events.filter(e => e.source !== "chore");
       if (state.activePerson === "all") return noChores;
 
-      const activeName = getPersonName(state.activePerson);
-      return noChores.filter(e =>
-        e.person === state.activePerson ||
-        e.person === "meal" ||
-        (e.source === "task" && e.assignedTo === activeName)
-      );
+      return noChores.filter(e => e.person === state.activePerson);
     }
 
     function renderTop() {
@@ -2012,13 +1958,14 @@ const auth = getAuth(firebaseApp);
       el("weatherIcon").textContent = state.weatherIcon;
       el("weatherText").textContent = state.weather;
       el("weatherLocation").textContent = state.weatherLocation;
+      renderDashHeader();
     }
 
     function renderPersonFilter() {
       const items = [{ key: "all", name: "All", icon: "👥" }, ...state.people.filter(p => visibleFilterKeys.includes(p.key) && p.key !== "family")];
       el("personFilter").innerHTML = items.map(p => `
         <button class="person-pill ${state.activePerson === p.key ? "active" : ""}" data-key="${p.key}">
-          <span class="person-emoji">${p.icon}</span>${p.name}
+          ${avatarMarkup(p.key,p.icon)}${p.name}
         </button>
       `).join("\n");
       document.querySelectorAll("#personFilter .person-pill").forEach(btn => {
@@ -2060,8 +2007,6 @@ const auth = getAuth(firebaseApp);
       el("weekGrid").innerHTML = getRenderedDays().map(day => {
         const dayEvents = state.events
           .filter(e => sameDay(new Date(e.date), day))
-          .concat(getMealsForDay(day))
-          .concat(getTasksForDay(day))
           .concat(getAppEventsForDay(day));
 
         const filtered = visibleEvents(dayEvents);
@@ -2076,9 +2021,9 @@ const auth = getAuth(firebaseApp);
               const detailIndex = state.eventDetails.push(e) - 1;
               return `
                 <div class="event-card ${e.person}" onclick="openEventDetail(${detailIndex})">
-                  <span class="event-title">${getPersonIcon(e.person)} ${e.title}</span>
+                  <span class="event-title">${getPersonIcon(e.person)} ${escapeHtml(e.title)}</span>
                   <div class="event-meta">
-                    <span class="event-person">${getEventPersonLabel(e)}</span>
+                    <span class="event-person">${escapeHtml(getEventPersonLabel(e))}</span>
                     ${e.start ? `<span class="event-time">${formatTime(e.start)} - ${formatTime(e.end)}</span>` : `<span class="event-time">All day</span>`}
                   </div>
                 </div>
@@ -2098,6 +2043,8 @@ const auth = getAuth(firebaseApp);
           </section>
         `;
       }).join("\n");
+      renderDashAgenda();
+      renderDashKids();
     }
 
     function openEventDetail(index) {
@@ -2108,7 +2055,7 @@ const auth = getAuth(firebaseApp);
       el("eventDetailPerson").textContent = getEventPersonLabel(event);
       el("eventDetailDate").textContent = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
       el("eventDetailTime").textContent = event.start ? `${formatTime(event.start)} - ${formatTime(event.end)}` : "All day";
-      el("eventDetailSource").textContent = event.source === "google" ? "Google Calendar" : event.source === "appEvent" ? "Family App Event" : event.source === "meal" ? "Meal Plan" : event.source === "task" ? "Task" : event.source === "chore" ? "Chore" : "Event";
+      el("eventDetailSource").textContent = event.source === "google" ? "Google Calendar" : event.source === "appEvent" ? "Family App Event" : event.source === "chore" ? "Chore" : "Event";
       el("eventDetailNote").textContent = event.note || "None";
       el("eventDetailNoteRow").style.display = event.note ? "flex" : "none";
       const deleteBtn = el("deleteAppEventDetailBtn");
@@ -2118,7 +2065,7 @@ const auth = getAuth(firebaseApp);
     }
 
     function setActiveSide(id) {
-      ["calendarBtn", "tasksBtn", "mealsBtn", "choresBtn", "alertsBtn", "chatBtn", "settingsBtn"].forEach(btnId => el(btnId).classList.toggle("active", btnId === id));
+      ["homeBtn", "calendarBtn", "choresBtn", "alertsBtn", "settingsBtn", "photosBtn"].forEach(btnId => el(btnId).classList.toggle("active", btnId === id));
     }
 
     function populateAvatarSelects() {
@@ -2168,21 +2115,6 @@ const auth = getAuth(firebaseApp);
       el("profileNoteInput").value = profile.note || "";
       renderFamilyStatus();
       el("profilePanel").classList.add("open");
-    }
-
-    function renderChatMessages() {
-      const list = el("chatMessagesList");
-      if (!list) return;
-      const items = [...state.chatMessages]
-        .sort((a,b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")))
-        .slice(-100);
-      list.innerHTML = items.map(msg => {
-        const when = msg.createdAt ? new Date(msg.createdAt).toLocaleString("en-US", { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }) : "";
-        return `<div class="simple-item ${detectPersonFromText(msg.sender || "")}">
-          <span><strong>${escapeHtml(msg.sender || "Family")}</strong> <small>${escapeHtml(when)}</small><div style="margin-top:4px;">${escapeHtml(msg.text || "")}</div></span>
-        </div>`;
-      }).join("") || `<div class="simple-item">No messages yet.</div>`;
-      list.scrollTop = list.scrollHeight;
     }
 
     function openSettings() {
@@ -2346,17 +2278,6 @@ const auth = getAuth(firebaseApp);
           allDay: true,
           source: "chore"
         }));
-    }
-
-    function renderMeals() {
-      el("mealsList").innerHTML = state.meals.map((m, i) => `<div class="simple-item meal"><span><strong>${formatLocalDate(m.date)}:</strong> ${m.text}</span><button onclick="deleteMeal(${i})">Delete</button></div>`).join("\n") || `<div class="simple-item">No meals added yet.</div>`;
-    }
-
-    function renderTasks() {
-      el("tasksList").innerHTML = state.tasks.map((t, i) => {
-        const personKey = detectPersonFromText(t.person);
-        return `<div class="simple-item ${personKey}"><span><strong>${formatLocalDate(t.date)}</strong> — ${t.person}: ${t.text}</span><button onclick="deleteTask(${i})">Delete</button></div>`;
-      }).join("\n") || `<div class="simple-item">No tasks added yet.</div>`;
     }
 
 
@@ -2799,16 +2720,6 @@ const auth = getAuth(firebaseApp);
       if (active[0]) showImportantAlert(active[0]);
     }
 
-    async function deleteMeal(index) {
-      const item = state.meals[index];
-      if (item?.id) await deleteDoc(doc(db, "meals", item.id));
-    }
-
-    async function deleteTask(index) {
-      const item = state.tasks[index];
-      if (item?.id) await deleteDoc(doc(db, "tasks", item.id));
-    }
-
     function isOlderThan15Days(dateString) {
       if (!dateString) return false;
       const assignedDate = new Date(dateString + "T00:00:00");
@@ -2819,14 +2730,6 @@ const auth = getAuth(firebaseApp);
     }
 
     async function cleanupOldFirebaseItems() {
-      const mealSnap = await getDocs(collection(db, "meals"));
-      mealSnap.forEach(async item => {
-        if (isOlderThan15Days(item.data().date)) await deleteDoc(doc(db, "meals", item.id));
-      });
-      const taskSnap = await getDocs(collection(db, "tasks"));
-      taskSnap.forEach(async item => {
-        if (isOlderThan15Days(item.data().date)) await deleteDoc(doc(db, "tasks", item.id));
-      });
       const choreSnap = await getDocs(collection(db, "chores"));
       choreSnap.forEach(async item => {
         const data = item.data();
@@ -2850,11 +2753,6 @@ const auth = getAuth(firebaseApp);
         renderFamilyStatus();
       }, error => console.error("profiles listener failed", error));
 
-      onSnapshot(collection(db, "chatMessages"), snapshot => {
-        state.chatMessages = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderChatMessages();
-      }, error => console.error("chatMessages listener failed", error));
-
       onSnapshot(collection(db, "appEvents"), snapshot => {
         state.appEvents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAppEventsList();
@@ -2867,20 +2765,8 @@ const auth = getAuth(firebaseApp);
         checkImportantAlerts();
       }, error => console.error("importantAlerts listener failed", error));
 
-      onSnapshot(collection(db, "meals"), snapshot => {
-        state.meals = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(m => !isOlderThan15Days(m.date));
-        renderMeals();
-        renderCalendar();
-      });
-
-      onSnapshot(collection(db, "tasks"), snapshot => {
-        state.tasks = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => !isOlderThan15Days(t.date));
-        renderTasks();
-        renderCalendar();
-      }, error => console.error("tasks listener failed", error));
-
       onSnapshot(collection(db, "chores"), snapshot => {
-        state.chores = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !isOlderThan15Days(c.repeatEndDate || c.date));
+        state.chores = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => (c.repeat && c.repeat !== "none" && !c.repeatEndDate) || !isOlderThan15Days(c.repeatEndDate || c.date));
         const existingIds = new Set(state.chores.map(c => c.id));
         state.selectedChoreIds = new Set(
           [...state.selectedChoreIds].filter(key => existingIds.has(parseChoreOccurrenceKey(key).id))
@@ -2890,7 +2776,46 @@ const auth = getAuth(firebaseApp);
       }, error => console.error("chores listener failed", error));
     }
 
-    el("calendarBtn").addEventListener("click", () => { setActiveSide("calendarBtn"); renderCalendar(); });
+    // Dashboard controls and local photo library. No new database permissions needed.
+    const dashColors={mom:'#f9a8d4',dad:'#93c5fd',quade:'#60a5fa',grayson:'#c4b5fd',easton:'#86efac',reese:'#fda4af',family:'#86efac'};
+    let photos=[], avatars={}, photoIndex=0, lastActivity=Date.now();
+    const photoDB=new Promise((resolve,reject)=>{const r=indexedDB.open('green-family-photos-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('library');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+    function photoStore(mode,fn){return photoDB.then(db=>new Promise((resolve,reject)=>{const t=db.transaction('library',mode),r=fn(t.objectStore('library'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);}));}
+    function avatarMarkup(key,icon){return avatars[key]?`<img class="person-emoji" src="${avatars[key]}" alt="">`:`<span class="person-emoji">${escapeHtml(icon)}</span>`;}
+    function renderDashHeader(){const now=mstNow();el('dashBrand').textContent=state.familyName;el('dashClock').textContent=now.time;el('dashDate').textContent=now.date;el('dashCurrent').textContent=state.weatherIcon+' '+state.weather;el('dashLocation').textContent=state.weatherLocation;el('dashForecast').innerHTML=state.weatherForecast.map(d=>`<div>${parseLocalDate(d.date).toLocaleDateString('en-US',{weekday:'short'})}<b>${d.icon}</b>${d.high}° <small>${d.low}°</small></div>`).join('');}
+    function renderDashAgenda(){const today=parseLocalDate(dateKeyInTimezone());let html='';for(let i=0;i<7;i++){const d=addDays(today,i),key=localDateKey(d);const events=state.events.filter(e=>sameDay(new Date(e.date),d)).concat(getAppEventsForDay(d)).sort((a,b)=>(a.start||'00:00').localeCompare(b.start||'00:00'));if(!events.length&&i>1)continue;html+=`<div class="dash-day">${i===0?'Today · ':i===1?'Tomorrow · ':''}${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</div>`;html+=events.length?events.map(e=>`<div class="dash-event" style="--event-color:${dashColors[e.person]||dashColors.family}"><small>${e.start?escapeHtml(formatTime(e.start)):'All day'}</small><div><strong>${escapeHtml(e.title)}</strong><br><small>${escapeHtml(getEventPersonLabel(e))}</small></div></div>`).join(''):'<div class="dash-muted">No events loaded</div>'; }el('dashAgenda').innerHTML=html;}
+    function renderDashKids(){const week=weekKeyFromDate(dateKeyInTimezone());el('dashKids').innerHTML=['Quade','Grayson','Easton','Reese'].map(n=>{const k=n.toLowerCase(),list=getChoresForWeek(n,week),done=list.filter(c=>getChoreOccurrenceStatus(c).completed).length,approved=list.filter(c=>getChoreOccurrenceStatus(c).approved).length,pct=list.length?Math.round(done/list.length*100):0,earned=list.length?approved*Number(state.allowances[k]||0)/list.length:0;return `<button class="dash-kid" data-kid="${n}">${avatars[k]?`<img class="dash-avatar" src="${avatars[k]}" alt="">`:`<span class="dash-avatar" style="color:${dashColors[k]}">${escapeHtml(getPersonIcon(k))}</span>`}<strong>${n}</strong><div class="dash-progress"><i style="width:${pct}%;background:${dashColors[k]}"></i></div><small>${done}/${list.length} done · ${money(earned)} earned</small></button>`;}).join('');el('dashKids').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.activeChoreKid=b.dataset.kid;state.activeChoreWeekStart=week;el('choresBtn').click();});}
+    function closeDashPanels(){document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'));}
+    function openFullCalendar(){closeDashPanels();document.querySelector('.main').classList.add('dash-calendar');state.selectedDate=parseLocalDate(dateKeyInTimezone());state.viewMode=matchMedia('(max-width:700px)').matches?'day':'week';setActiveSide('calendarBtn');renderCalendar();loadGoogleEvents();}
+    function openHome(){closeDashPanels();document.querySelector('.main').classList.remove('dash-calendar');setActiveSide('homeBtn');renderDashAgenda();renderDashKids();}
+    el('homeBtn').onclick=openHome;el('expandCalendar').onclick=openFullCalendar;el('dashAgenda').onclick=openFullCalendar;el('expandChores').onclick=()=>el('choresBtn').click();el('dashWeather').onclick=()=>{renderWeatherPanel();el('weatherPanel').classList.add('open');};
+    el('dashFullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Full screen is not supported by this browser.');}catch{alert('Full screen is unavailable on this device.');}};
+    function showPhotos(){closeDashPanels();setActiveSide('photosBtn');el('photosPanel').classList.add('open');renderPhotoGrid();}
+    el('photosBtn').onclick=showPhotos;el('dashPhoto').onclick=showPhotos;el('closePhotos').onclick=()=>{el('photosPanel').classList.remove('open');setActiveSide(document.querySelector('.main').classList.contains('dash-calendar')?'calendarBtn':'homeBtn');};el('openGooglePhotos').onclick=()=>window.open('https://photos.google.com/','_blank','noopener');
+    function renderPhoto(){const src=photos[photoIndex%Math.max(1,photos.length)]?.src;const img=el('dashPhotoImage');img.hidden=!src;if(src){img.src=src;el('screenPhoto').src=src;}else{img.removeAttribute('src');el('screenPhoto').removeAttribute('src');el('photoScreen').classList.remove('open');}el('dashPhotoCount').textContent=src?`${photoIndex%photos.length+1} / ${photos.length}`:'';}
+    function renderPhotoGrid(){el('photoGrid').innerHTML=photos.map((p,i)=>`<div><img src="${p.src}" alt="Family photo ${i+1}"><button data-index="${i}">Remove</button></div>`).join('');el('photoGrid').querySelectorAll('button').forEach(b=>b.onclick=async()=>{photos.splice(Number(b.dataset.index),1);photoIndex=0;await savePhotoLibrary();renderPhotoGrid();renderPhoto();});}
+    async function savePhotoLibrary(){try{await photoStore('readwrite',s=>s.put({photos,avatars},'data'));el('photoStatus').textContent='Saved on this device.';}catch(e){el('photoStatus').textContent='Could not save photos: '+e.message;}}
+    async function resizePhoto(file,max){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const ratio=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82);}finally{URL.revokeObjectURL(url);}}
+    el('photoFiles').onchange=async e=>{let failed=0;for(const file of Array.from(e.target.files).slice(0,Math.max(0,80-photos.length))){try{photos.push({src:await resizePhoto(file,1440)});}catch{failed++;}}await savePhotoLibrary();if(failed)el('photoStatus').textContent+=` ${failed} files could not be decoded.`;renderPhoto();renderPhotoGrid();e.target.value='';};
+    el('avatarFile').onchange=async e=>{try{if(e.target.files[0])avatars[el('photoPerson').value]=await resizePhoto(e.target.files[0],240);await savePhotoLibrary();renderDashKids();renderPersonFilter();}catch{el('photoStatus').textContent='Unable to read this picture.';}e.target.value='';};
+    el('removeAvatar').onclick=async()=>{delete avatars[el('photoPerson').value];await savePhotoLibrary();renderDashKids();renderPersonFilter();};
+    function startPhotos(){if(!photos.length)return;renderPhoto();el('photoScreen').classList.add('open');}
+    el('playPhotos').onclick=startPhotos;el('photoScreen').onclick=()=>{el('photoScreen').classList.remove('open');lastActivity=Date.now();openHome();};
+    ['pointerdown','keydown','touchstart'].forEach(n=>document.addEventListener(n,()=>{lastActivity=Date.now();},{passive:true}));
+    setInterval(()=>{if(photos.length){photoIndex=(photoIndex+1)%photos.length;renderPhoto();}},30000);
+    setInterval(()=>{if(matchMedia('(min-width:701px) and (orientation:landscape)').matches&&Date.now()-lastActivity>=300000&&!document.querySelector('.panel.open')&&!document.querySelector('.alert-popup-backdrop.open')&&!el('photoScreen').classList.contains('open'))startPhotos();},10000);
+    photoStore('readonly',s=>s.get('data')).then(data=>{if(data){photos=data.photos||[];avatars=data.avatars||{};}renderPhoto();renderDashKids();renderPersonFilter();}).catch(()=>{el('photoStatus').textContent='Local photo storage unavailable.';});
+    // ESPN unofficial team schedule feeds. Keep last successful data when disconnected.
+    const sportTeams=[{id:'12',name:'Chiefs',league:'football/nfl',slug:'kc',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/kc.png'},{id:'25',name:'49ers',league:'football/nfl',slug:'sf',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/sf.png'},{id:'252',name:'BYU Cougars',league:'football/college-football',slug:'byu',logo:'https://a.espncdn.com/i/teamlogos/ncaa/500/252.png'}];
+    let sportsData={};try{sportsData=JSON.parse(localStorage.getItem('greenSportsCacheV2')||'{}');}catch{}
+    function renderSports(){const now=Date.now();el('dashSports').innerHTML=sportTeams.map(t=>{const data=sportsData[t.id],events=data?.events||[],ordered=events.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));const live=ordered.find(e=>e.competitions?.[0]?.status?.type?.state==='in');const upcoming=ordered.find(e=>new Date(e.date)>now&&e.competitions?.[0]?.status?.type?.state!=='post');const final=ordered.filter(e=>e.competitions?.[0]?.status?.type?.state==='post').pop();const e=live||(final&&now-new Date(final.date)<86400000?final:upcoming)||final;const c=e?.competitions?.[0],st=c?.status?.type?.state;let line='No schedule available',detail=data?'Check back later':'Loading / feed unavailable';if(e){const opponent=c?.competitors?.find(x=>String(x.team?.id)!==t.id);line=opponent?'vs '+(opponent.team?.shortDisplayName||opponent.team?.displayName||'TBD'):(e.shortName||e.name);if(st==='in'||st==='post'){const score=(c.competitors||[]).map(x=>`${x.team?.abbreviation||''} ${x.score?.value??x.score?.displayValue??x.score??'–'}`).join(' · ');detail=`${st==='in'?'LIVE':'FINAL'} · ${score}`;}else{const d=new Date(e.date),mins=Math.max(0,Math.floor((d-now)/60000));detail=d.toLocaleString('en-US',{timeZone:state.timezone,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(mins>0?` · ${Math.floor(mins/1440)}d ${Math.floor(mins%1440/60)}h`:'');const tv=c?.broadcasts?.[0]?.media?.shortName||c?.broadcasts?.[0]?.names?.[0];if(tv)detail+=' · '+tv;}}if(data&&now-data.fetched>180000)detail+=' · cached';return `<a class="sport-card ${t.slug}" href="https://www.espn.com/${t.league.includes('college')?'college-football':'nfl'}/team/_/id/${t.id}" target="_blank" rel="noopener"><img src="${t.logo}" alt=""><div><strong>${t.name}</strong><span>${escapeHtml(line)}</span><small>${escapeHtml(detail)}</small></div></a>`;}).join('');}
+    async function refreshSports(){await Promise.allSettled(sportTeams.map(async t=>{try{const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${t.league}/teams/${t.id}/schedule`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const d=await r.json();if(!Array.isArray(d.events))throw Error('Missing schedule');sportsData[t.id]={events:d.events,fetched:Date.now()};}catch(e){console.warn('Sports feed unavailable',t.name,e);}}));try{localStorage.setItem('greenSportsCacheV2',JSON.stringify(sportsData));}catch{}renderSports();}
+    renderSports();refreshSports();setInterval(refreshSports,60000);
+    ['dashAgenda','dashWeather','dashPhoto','photoScreen'].forEach(id=>el(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el(id).click();}}));
+    // Wake lock is best-effort and may be blocked by Silk or Fire OS.
+    let wakeLock;async function keepAwake(){if(matchMedia('(min-width:701px) and (orientation:landscape)').matches&&navigator.wakeLock&&document.visibilityState==='visible'&&!wakeLock){try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null);}catch{}}}document.addEventListener('visibilitychange',keepAwake);document.addEventListener('pointerdown',keepAwake);keepAwake();
+
+    el("calendarBtn").addEventListener("click", openFullCalendar);
     el("alertsBtn").addEventListener("click", () => {
       setActiveSide("alertsBtn");
       if (!el("alertStartDateInput").value) el("alertStartDateInput").value = dateKeyInTimezone();
@@ -2900,35 +2825,6 @@ const auth = getAuth(firebaseApp);
       el("alertsPanel").classList.add("open");
     });
 
-
-    el("chatBtn").addEventListener("click", () => {
-      setActiveSide("chatBtn");
-      renderChatMessages();
-      el("chatPanel").classList.add("open");
-    });
-
-    el("closeChatPanel").addEventListener("click", () => {
-      el("chatPanel").classList.remove("open");
-      setActiveSide("calendarBtn");
-    });
-
-    el("sendChatMessageBtn").addEventListener("click", async () => {
-      const text = el("chatMessageInput").value.trim();
-      if (!text) return;
-      await firestoreAction("Send message", () => addDoc(collection(db, "chatMessages"), {
-        sender: state.currentProfile || "Family",
-        text,
-        createdAt: new Date().toISOString()
-      }));
-      el("chatMessageInput").value = "";
-    });
-
-    el("chatMessageInput").addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        el("sendChatMessageBtn").click();
-      }
-    });
 
     el("familyTitle").addEventListener("click", () => {
       openProfilePanel();
@@ -2997,7 +2893,7 @@ const auth = getAuth(firebaseApp);
       el("alertMessageInput").value = "";
     });
 
-    el("closeAlertsPanel").addEventListener("click", () => { el("alertsPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
+    el("closeAlertsPanel").addEventListener("click", () => { el("alertsPanel").classList.remove("open"); setActiveSide(document.querySelector(".main").classList.contains("dash-calendar") ? "calendarBtn" : "homeBtn"); });
     el("understandAlertBtn").addEventListener("click", dismissCurrentAlert);
     el("snoozeAlertBtn").addEventListener("click", dismissCurrentAlert);
 
@@ -3032,7 +2928,7 @@ const auth = getAuth(firebaseApp);
       el("appEventNoteInput").value = "";
     });
 
-    el("closeAppEventPanel").addEventListener("click", () => { el("appEventPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
+    el("closeAppEventPanel").addEventListener("click", () => { el("appEventPanel").classList.remove("open"); setActiveSide(document.querySelector(".main").classList.contains("dash-calendar") ? "calendarBtn" : "homeBtn"); });
 
     el("deleteAppEventDetailBtn").addEventListener("click", async () => {
       const id = el("deleteAppEventDetailBtn").dataset.eventId;
@@ -3041,18 +2937,6 @@ const auth = getAuth(firebaseApp);
       el("eventDetailPanel").classList.remove("open");
     });
 
-    el("tasksBtn").addEventListener("click", () => {
-      setActiveSide("tasksBtn");
-      renderTasks();
-      if (!el("taskDateInput").value) el("taskDateInput").value = dateKeyInTimezone();
-      el("tasksPanel").classList.add("open");
-    });
-    el("mealsBtn").addEventListener("click", () => {
-      setActiveSide("mealsBtn");
-      renderMeals();
-      if (!el("mealDateInput").value) el("mealDateInput").value = dateKeyInTimezone();
-      el("mealsPanel").classList.add("open");
-    });
     el("choresBtn").addEventListener("click", () => {
       setActiveSide("choresBtn");
       if (!state.activeChoreWeekStart) state.activeChoreWeekStart = weekKeyFromDate(dateKeyInTimezone());
@@ -3116,7 +3000,7 @@ const auth = getAuth(firebaseApp);
 
     el("saveSettings").addEventListener("click", saveSettings);
     el("closeEventDetail").addEventListener("click", () => el("eventDetailPanel").classList.remove("open"));
-    el("closeSettings").addEventListener("click", () => { el("settingsPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
+    el("closeSettings").addEventListener("click", () => { el("settingsPanel").classList.remove("open"); setActiveSide(document.querySelector(".main").classList.contains("dash-calendar") ? "calendarBtn" : "homeBtn"); });
     el("resetSettings").addEventListener("click", async () => {
       localStorage.clear();
       const resetSettings = {
@@ -3136,32 +3020,6 @@ const auth = getAuth(firebaseApp);
       await setDoc(settingsDocRef, resetSettings, { merge: true });
       location.reload();
     });
-
-    el("addMealBtn").addEventListener("click", async () => {
-      const text = el("mealTextInput").value.trim();
-      const date = el("mealDateInput").value;
-      if (!text || !date) return;
-      await firestoreAction("Add meal", () =>
-        addDoc(collection(db, "meals"), { date, text, createdAt: new Date().toISOString() })
-      );
-      el("mealTextInput").value = "";
-      el("mealDateInput").value = "";
-    });
-
-    el("closeMeals").addEventListener("click", () => { el("mealsPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
-
-    el("addTaskBtn").addEventListener("click", async () => {
-      const text = el("taskTextInput").value.trim();
-      const date = el("taskDateInput").value;
-      if (!text || !date) return;
-      await firestoreAction("Add task", () =>
-        addDoc(collection(db, "tasks"), { person: el("taskPersonInput").value, text, date, createdAt: new Date().toISOString() })
-      );
-      el("taskTextInput").value = "";
-      el("taskDateInput").value = "";
-    });
-
-    el("closeTasks").addEventListener("click", () => { el("tasksPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
 
     el("addChoreBtn").addEventListener("click", async () => {
       const text = el("choreTextInput").value.trim();
@@ -3191,7 +3049,7 @@ const auth = getAuth(firebaseApp);
 
     el("bulkImportChoresBtn").addEventListener("click", bulkImportChores);
     el("resetTodayChoresBtn").addEventListener("click", resetTodayChores);
-    el("closeChores").addEventListener("click", () => { el("choresPanel").classList.remove("open"); setActiveSide("calendarBtn"); });
+    el("closeChores").addEventListener("click", () => { el("choresPanel").classList.remove("open"); setActiveSide(document.querySelector(".main").classList.contains("dash-calendar") ? "calendarBtn" : "homeBtn"); });
 
 
     window.addEventListener("resize", () => {
@@ -3217,12 +3075,7 @@ onAuthStateChanged(auth, async user => {
       firebaseStarted = true;
 
       subscribeFirebase();
-      cleanupOldFirebaseItems();
-
-      setInterval(
-        cleanupOldFirebaseItems,
-        6 * 60 * 60 * 1000
-      );
+      // Automatic deletion disabled in this test build.
     }
   } else {
     try {
