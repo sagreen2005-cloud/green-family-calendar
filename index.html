@@ -1193,6 +1193,8 @@ body.night-mode .dash-calendar,body.night-mode .panel,body.night-mode .sidebar {
 body .sport-card .sport-tv {display:block;color:#fff;font-size:12px;font-weight:800;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}
 body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport-card .sport-tv.pending{color:#d6c8c4;font-weight:500}
 
+
+.sport-card{width:100%;text-align:left;font-family:inherit;cursor:pointer}.sport-card:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.sport-detail-game{background:#17283d;color:#e5edf7;border:1px solid #30465e;border-radius:12px;margin:8px 0;padding:12px;line-height:1.6}.sport-detail-game strong{color:#b8ddf1}#sportDetailPanel h3{color:#90d7ef;margin:18px 0 6px}
 </style>
 <style>
 .dash-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1422;pointer-events:none}.photo-screen video{width:100%;height:100%;object-fit:contain;pointer-events:none}.dash-photo video[hidden],.photo-screen video[hidden],.dash-photo img[hidden],.photo-screen img[hidden]{display:none!important}.dash-photo-grid video{width:100%;height:100px;object-fit:contain;background:#000;border-radius:8px}.media-label{display:block;color:#b8cce0;font-size:12px;padding:4px 0}
@@ -1212,14 +1214,14 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
       <button class="side-item active" id="homeBtn"><span>⌂</span><span>Home</span></button>
       <button class="side-item" id="calendarBtn"><span>📅</span><span>Calendar</span></button>
       <button class="side-item" id="choresBtn"><span>🧹</span><span>Chores</span></button>
-      <button class="side-item" id="photosBtn"><span>▧</span><span>Photos</span></button>
+      <button class="side-item" id="photosBtn"><span>▧</span><span>Slideshow</span></button>
       <button class="side-item" id="alertsBtn"><span>🚨</span><span>Alerts</span></button>
       <button class="side-item" id="settingsBtn"><span>⚙️</span><span>Settings</span></button>
     </aside>
 
     <main class="main"><section id="dashboard" aria-label="Family dashboard">
 <header class="dash-head"><div><div class="dash-brand" id="dashBrand">GREEN FAMILY</div><div class="dash-clock" id="dashClock">--:--</div><div class="dash-date" id="dashDate"></div></div><div class="dash-weather" id="dashWeather" role="button" tabindex="0"><div><div class="dash-current" id="dashCurrent">--°F</div><div class="dash-date" id="dashLocation"></div></div><div class="dash-forecast" id="dashForecast"></div></div><button class="dash-action" id="dashFullscreen" title="Full screen">⛶</button></header>
-<div class="dash-body"><section class="dash-tile dash-schedule"><div class="dash-title">Upcoming schedule <button class="dash-action" id="expandCalendar">Expand ↗</button></div><div class="dash-agenda" id="dashAgenda" tabindex="0" role="button" aria-label="Open full calendar"></div></section><div class="dash-right"><section class="dash-tile dash-photo" id="dashPhoto" role="button" tabindex="0" aria-label="Open family photos"><div class="photo-placeholder">Family memories<br><small>Tap to import your photos</small></div><img id="dashPhotoImage" alt="Family memory" hidden><video id="dashPhotoVideo" muted playsinline preload="metadata" hidden></video><div class="photo-caption">Family memories <span id="dashPhotoCount"></span></div></section><section class="dash-tile"><div class="dash-title">Weekly chores <button class="dash-action" id="expandChores">Open ↗</button></div><div class="dash-kids" id="dashKids"></div></section></div></div>
+<div class="dash-body"><section class="dash-tile dash-schedule"><div class="dash-title">Upcoming schedule <button class="dash-action" id="expandCalendar">Expand ↗</button></div><div class="dash-agenda" id="dashAgenda" tabindex="0" role="button" aria-label="Open full calendar"></div></section><div class="dash-right"><section class="dash-tile dash-photo" id="dashPhoto" role="button" tabindex="0" aria-label="Start family slideshow"><div class="photo-placeholder">Family memories<br><small>Add photos in parent Settings</small></div><img id="dashPhotoImage" alt="Family memory" hidden><video id="dashPhotoVideo" muted playsinline preload="metadata" hidden></video><div class="photo-caption">Family memories <span id="dashPhotoCount"></span></div></section><section class="dash-tile"><div class="dash-title">Weekly chores <button class="dash-action" id="expandChores">Open ↗</button></div><div class="dash-kids" id="dashKids"></div></section></div></div>
 <section class="dash-sports" id="dashSports" aria-label="Favorite teams"></section></section>
       <header class="topbar">
         <div class="top-left">
@@ -1251,7 +1253,7 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
     </main>
   </div>
 
-  <section class="panel" id="photosPanel"><h2>Family photos</h2><p>Connect your private Google Drive folder on each device. Photos are resized and cached locally. HEIC conversion is attempted when needed. Compatible videos play muted for up to 15 seconds; photos display for 30 seconds. Videos over 50 MB are skipped. Manual imports and profile pictures remain device-local.</p><div class="panel-actions"><button id="connectDrive">Connect / reconnect Google Drive</button><button id="refreshDrive">Refresh Drive photos</button><button id="disconnectDrive">Disconnect &amp; clear Drive cache</button><button id="openGooglePhotos">Open Google Photos</button><button id="closePhotos">Close</button></div><p id="driveStatus" role="status">Google Drive not connected.</p><label>Slideshow photos and videos (manual import)</label><input type="file" id="photoFiles" accept="image/*,video/*,.heic,.heif,.mov,.mp4" multiple><label>Profile picture for</label><select id="photoPerson"><option value="mom">Mom</option><option value="dad">Dad</option><option value="quade">Quade</option><option value="grayson">Grayson</option><option value="easton">Easton</option><option value="reese">Reese</option></select><input type="file" id="avatarFile" accept="image/*,.heic,.heif"><div class="panel-actions"><button id="removeAvatar">Remove selected profile photo</button><button id="playPhotos">Start slideshow</button></div><p id="photoStatus" role="status"></p><div id="photoGrid" class="dash-photo-grid"></div></section><div id="photoScreen" class="photo-screen" role="button" tabindex="0" aria-label="Exit slideshow"><img id="screenPhoto" alt="Family memory" hidden><video id="screenVideo" muted playsinline preload="metadata" hidden></video><span>Tap to return</span></div><section class="panel" id="settingsPanel">
+  <section class="panel" id="photosPanel"><h2>Family photos</h2><p>Connect your private Google Drive folder on each device. Photos are resized and cached locally. HEIC conversion is attempted when needed. Compatible videos play muted for up to 15 seconds; photos display for 30 seconds. Videos over 50 MB are skipped. Manual imports and profile pictures remain device-local.</p><div class="panel-actions"><button id="connectDrive">Connect / reconnect Google Drive</button><button id="refreshDrive">Refresh Drive photos</button><button id="disconnectDrive">Disconnect &amp; clear Drive cache</button><button id="openGooglePhotos">Open Google Photos</button><button id="closePhotos">Back to Settings</button></div><p id="driveStatus" role="status">Google Drive not connected.</p><label>Slideshow photos and videos (manual import)</label><input type="file" id="photoFiles" accept="image/*,video/*,.heic,.heif,.mov,.mp4" multiple><label>Profile picture for</label><select id="photoPerson"><option value="mom">Mom</option><option value="dad">Dad</option><option value="quade">Quade</option><option value="grayson">Grayson</option><option value="easton">Easton</option><option value="reese">Reese</option></select><input type="file" id="avatarFile" accept="image/*,.heic,.heif"><div class="panel-actions"><button id="removeAvatar">Remove selected profile photo</button><button id="playPhotos">Start slideshow</button></div><p id="photoStatus" role="status"></p><div id="photoGrid" class="dash-photo-grid"></div></section><div id="photoScreen" class="photo-screen" role="button" tabindex="0" aria-label="Exit slideshow"><img id="screenPhoto" alt="Family memory" hidden><video id="screenVideo" muted playsinline preload="metadata" hidden></video><span>Tap to return</span></div><section class="panel" id="sportDetailPanel"><h2 id="sportDetailTitle">Game details</h2><div id="sportDetailBody" aria-live="polite"></div><div class="panel-actions"><button id="closeSportDetail">Close</button></div></section><section class="panel" id="settingsPanel">
     <h2>Settings</h2>
     <p>Connect your Google Calendar API key and calendar IDs. Events are color-coded by email, calendar ID, or title prefix like <strong>Grayson:</strong>, <strong>Quade:</strong>, <strong>Easton:</strong>, <strong>Reese:</strong>, <strong>Scott:</strong>, or <strong>Robyn:</strong>.</p>
     <div class="form-grid">
@@ -1293,6 +1295,7 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
       <div><label>Reese weekly allowance</label><input id="reeseAllowanceInput" type="number" min="0" step="0.25" placeholder="0.00" /></div>
     </div>
     <div class="panel-actions">
+      <button id="managePhotos">Manage family photos &amp; videos</button>
       <button id="saveSettings">Save</button>
       <button id="closeSettings">Close</button>
       <button id="resetSettings">Reset</button>
@@ -2167,6 +2170,8 @@ const auth = getAuth(firebaseApp);
     }
 
     function openSettings() {
+      if (!requireParentPin("open Settings")) return;
+      closeDashPanels();
       setActiveSide("settingsBtn");
       fillSettingsForm();
       el("settingsPanel").classList.add("open");
@@ -2839,8 +2844,12 @@ const auth = getAuth(firebaseApp);
     function openHome(){closeDashPanels();document.querySelector('.main').classList.remove('dash-calendar');setActiveSide('homeBtn');renderDashAgenda();renderDashKids();}
     el('homeBtn').onclick=openHome;el('expandCalendar').onclick=openFullCalendar;el('dashAgenda').onclick=openFullCalendar;el('expandChores').onclick=()=>el('choresBtn').click();el('dashWeather').onclick=()=>{renderWeatherPanel();el('weatherPanel').classList.add('open');loadWeather();};
     el('dashFullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Full screen is not supported by this browser.');}catch{alert('Full screen is unavailable on this device.');}};
-    function showPhotos(){closeDashPanels();setActiveSide('photosBtn');el('photosPanel').classList.add('open');renderPhotoGrid();}
-    el('photosBtn').onclick=showPhotos;el('dashPhoto').onclick=showPhotos;el('closePhotos').onclick=()=>{el('photosPanel').classList.remove('open');setActiveSide(document.querySelector('.main').classList.contains('dash-calendar')?'calendarBtn':'homeBtn');};el('openGooglePhotos').onclick=()=>window.open('https://photos.google.com/','_blank','noopener');
+    function showPhotos(){if(!el('settingsPanel').classList.contains('open'))return;closeDashPanels();setActiveSide('settingsBtn');el('photosPanel').classList.add('open');renderPhotoGrid();}
+    function viewSlideshow(){if(!photos.length)return;closeDashPanels();startPhotos();}
+    el('managePhotos').onclick=showPhotos;
+    el('photosBtn').onclick=viewSlideshow;el('dashPhoto').onclick=viewSlideshow;
+    el('closePhotos').onclick=()=>{el('photosPanel').classList.remove('open');el('settingsPanel').classList.add('open');setActiveSide('settingsBtn');};
+    el('openGooglePhotos').onclick=()=>window.open('https://photos.google.com/','_blank','noopener');
     let slideTimer=0, slideGeneration=0, activeMediaURL='', gridMediaURLs=[], playbackFailures=0;
     function clearMedia(){clearTimeout(slideTimer);slideGeneration++;for(const id of ['dashPhotoVideo','screenVideo']){const v=el(id);v.onended=null;v.onerror=null;v.onplaying=null;v.pause();v.removeAttribute('src');v.load();v.hidden=true;}if(activeMediaURL){URL.revokeObjectURL(activeMediaURL);activeMediaURL='';}}
     function advancePhoto(failed=false){if(!photos.length)return;playbackFailures=failed?playbackFailures+1:0;if(playbackFailures>=photos.length){clearMedia();el('dashPhotoImage').hidden=true;el('screenPhoto').hidden=true;el('photoScreen').classList.remove('open');el('photoStatus').textContent='No playable media. Try JPEG photos or H.264 MP4 videos.';slideTimer=setTimeout(()=>{playbackFailures=0;renderPhoto();},30000);return;}photoIndex=(photoIndex+1)%photos.length;renderPhoto();}
@@ -2973,8 +2982,23 @@ const auth = getAuth(firebaseApp);
         }
         if(data&&now-data.fetched>180000)detail+=' · cached';
         const tvText=tv.length?'TV / Streaming: '+tv.join(' · '):'Broadcast: '+(e?(st==='post'?'Not listed':'TBD / not listed'):'Unavailable');
-        return `<a class="sport-card ${t.slug}" href="https://www.espn.com/${t.league.includes('college')?'college-football':'nfl'}/team/_/id/${t.id}" target="_blank" rel="noopener"><img src="${t.logo}" alt=""><div><strong>${t.name}</strong><span>${escapeHtml(line)}</span><small>${escapeHtml(detail)}</small><span class="sport-tv ${tv.length?'':'pending'}">${escapeHtml(tvText)}</span></div></a>`;
+        return `<button type="button" class="sport-card ${t.slug}" data-team="${t.id}"><img src="${t.logo}" alt=""><div><strong>${t.name}</strong><span>${escapeHtml(line)}</span><small>${escapeHtml(detail)}</small><span class="sport-tv ${tv.length?'':'pending'}">${escapeHtml(tvText)}</span></div></button>`;
       }).join('');
+      el('dashSports').querySelectorAll('button[data-team]').forEach(b=>b.onclick=()=>openSportDetail(b.dataset.team));
+      if(el('sportDetailPanel').classList.contains('open'))renderSportDetail();
+    }
+    let activeSportTeam=null;
+    function openSportDetail(id){activeSportTeam=id;closeDashPanels();el('sportDetailPanel').classList.add('open');renderSportDetail();}
+    el('closeSportDetail').onclick=()=>{el('sportDetailPanel').classList.remove('open');activeSportTeam=null;};
+    function renderSportDetail(){
+      const t=sportTeams.find(x=>x.id===activeSportTeam);if(!t)return;
+      el('sportDetailTitle').textContent=t.name+' — Game details';
+      const data=sportsData[t.id],events=(data?.events||[]).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+      const phase=e=>e.competitions?.[0]?.status?.type?.state;
+      const live=events.filter(e=>phase(e)==='in'),upcoming=events.filter(e=>phase(e)!=='post'&&phase(e)!=='in'&&new Date(e.date)>=Date.now()).slice(0,5),recent=events.filter(e=>phase(e)==='post').slice(-3).reverse();
+      const game=e=>{const c=e.competitions?.[0]||{},st=phase(e),teams=c.competitors||[],tv=broadcastNames(c,e);const score=teams.map(x=>`${x.team?.displayName||x.team?.abbreviation||'TBD'}${st==='in'||st==='post'?' '+(x.score?.value??x.score?.displayValue??(typeof x.score==='object'?'–':x.score)??'–'):''}`).join(' vs ');const date=new Date(e.date).toLocaleString('en-US',{timeZone:state.timezone,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});const status=c.status?.type?.detail||c.status?.type?.description||'';const venue=c.venue?.fullName||'';const records=teams.map(x=>{const r=x.records?.find(r=>r.type==='total'||r.name==='overall')||x.records?.[0];return r?.summary?`${x.team?.abbreviation||x.team?.displayName}: ${r.summary}`:'';}).filter(Boolean).join(' · ');return `<div class="sport-detail-game"><strong>${escapeHtml(score||e.name||'Matchup TBD')}</strong><div>${escapeHtml(date)} · ${escapeHtml(status)}</div>${venue?`<div>${escapeHtml(venue)}</div>`:''}<div>TV / Streaming: ${escapeHtml(tv.join(' · ')||'TBD / not listed')}</div>${records?`<div>Records: ${escapeHtml(records)}</div>`:''}</div>`;};
+      const group=(label,list)=>`<h3>${label}</h3>${list.length?list.map(game).join(''):'<p>No games listed.</p>'}`;
+      el('sportDetailBody').innerHTML=(data?`<p>Last feed update: ${escapeHtml(new Date(data.fetched).toLocaleString('en-US',{timeZone:state.timezone}))}</p>`:'<p>Sports feed unavailable. Retrying automatically.</p>')+group('Live game',live)+group('Upcoming games',upcoming)+group('Recent results',recent);
     }
     async function refreshSports(){await Promise.allSettled(sportTeams.map(async t=>{try{const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${t.league}/teams/${t.id}/schedule`,{cache:'no-store'});if(!r.ok)throw Error(r.status);const d=await r.json();if(!Array.isArray(d.events))throw Error('Missing schedule');sportsData[t.id]={events:d.events,fetched:Date.now()};}catch(e){console.warn('Sports feed unavailable',t.name,e);}}));try{localStorage.setItem('greenSportsCacheV2',JSON.stringify(sportsData));}catch{}renderSports();}
     renderSports();refreshSports();setInterval(refreshSports,60000);
