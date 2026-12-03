@@ -1248,7 +1248,7 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
     </main>
   </div>
 
-  <section class="panel" id="photosPanel"><h2>Family photos</h2><p>Import pictures downloaded from Google Photos. Photos are resized and kept on this device, not published to GitHub or sent to Firebase. Import on each device you want to use.</p><div class="panel-actions"><button id="openGooglePhotos">Open Google Photos</button><button id="closePhotos">Close</button></div><label>Slideshow pictures</label><input type="file" id="photoFiles" accept="image/*" multiple><label>Profile picture for</label><select id="photoPerson"><option value="mom">Mom</option><option value="dad">Dad</option><option value="quade">Quade</option><option value="grayson">Grayson</option><option value="easton">Easton</option><option value="reese">Reese</option></select><input type="file" id="avatarFile" accept="image/*"><div class="panel-actions"><button id="removeAvatar">Remove selected profile photo</button><button id="playPhotos">Start slideshow</button></div><p id="photoStatus" role="status"></p><div id="photoGrid" class="dash-photo-grid"></div></section><div id="photoScreen" class="photo-screen" role="button" tabindex="0" aria-label="Exit slideshow"><img id="screenPhoto" alt="Family memory"><span>Tap to return</span></div><section class="panel" id="settingsPanel">
+  <section class="panel" id="photosPanel"><h2>Family photos</h2><p>Connect your private Google Drive folder on each device. Pictures are resized and cached locally for offline slideshows. Manual imports and profile pictures remain device-local.</p><div class="panel-actions"><button id="connectDrive">Connect / reconnect Google Drive</button><button id="refreshDrive">Refresh Drive photos</button><button id="disconnectDrive">Disconnect &amp; clear Drive cache</button><button id="openGooglePhotos">Open Google Photos</button><button id="closePhotos">Close</button></div><p id="driveStatus" role="status">Google Drive not connected.</p><label>Slideshow pictures (manual import)</label><input type="file" id="photoFiles" accept="image/*" multiple><label>Profile picture for</label><select id="photoPerson"><option value="mom">Mom</option><option value="dad">Dad</option><option value="quade">Quade</option><option value="grayson">Grayson</option><option value="easton">Easton</option><option value="reese">Reese</option></select><input type="file" id="avatarFile" accept="image/*"><div class="panel-actions"><button id="removeAvatar">Remove selected profile photo</button><button id="playPhotos">Start slideshow</button></div><p id="photoStatus" role="status"></p><div id="photoGrid" class="dash-photo-grid"></div></section><div id="photoScreen" class="photo-screen" role="button" tabindex="0" aria-label="Exit slideshow"><img id="screenPhoto" alt="Family memory"><span>Tap to return</span></div><section class="panel" id="settingsPanel">
     <h2>Settings</h2>
     <p>Connect your Google Calendar API key and calendar IDs. Events are color-coded by email, calendar ID, or title prefix like <strong>Grayson:</strong>, <strong>Quade:</strong>, <strong>Easton:</strong>, <strong>Reese:</strong>, <strong>Scott:</strong>, or <strong>Robyn:</strong>.</p>
     <div class="form-grid">
@@ -1481,6 +1481,7 @@ Grayson, Skim pool, 2026-05-27, daily, 2026-08-15"></textarea>
     </div>
   </div>
 
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, getDocs, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -2823,7 +2824,7 @@ const auth = getAuth(firebaseApp);
     function showPhotos(){closeDashPanels();setActiveSide('photosBtn');el('photosPanel').classList.add('open');renderPhotoGrid();}
     el('photosBtn').onclick=showPhotos;el('dashPhoto').onclick=showPhotos;el('closePhotos').onclick=()=>{el('photosPanel').classList.remove('open');setActiveSide(document.querySelector('.main').classList.contains('dash-calendar')?'calendarBtn':'homeBtn');};el('openGooglePhotos').onclick=()=>window.open('https://photos.google.com/','_blank','noopener');
     function renderPhoto(){const src=photos[photoIndex%Math.max(1,photos.length)]?.src;const img=el('dashPhotoImage');img.hidden=!src;if(src){img.src=src;el('screenPhoto').src=src;}else{img.removeAttribute('src');el('screenPhoto').removeAttribute('src');el('photoScreen').classList.remove('open');}el('dashPhotoCount').textContent=src?`${photoIndex%photos.length+1} / ${photos.length}`:'';}
-    function renderPhotoGrid(){el('photoGrid').innerHTML=photos.map((p,i)=>`<div><img src="${p.src}" alt="Family photo ${i+1}"><button data-index="${i}">Remove</button></div>`).join('');el('photoGrid').querySelectorAll('button').forEach(b=>b.onclick=async()=>{photos.splice(Number(b.dataset.index),1);photoIndex=0;await savePhotoLibrary();renderPhotoGrid();renderPhoto();});}
+    function renderPhotoGrid(){el('photoGrid').innerHTML=photos.map((p,i)=>`<div><img src="${p.src}" alt="Family photo ${i+1}">${p.driveId?'<small>Google Drive — manage in folder</small>':`<button data-index="${i}">Remove</button>`}</div>`).join('');el('photoGrid').querySelectorAll('button').forEach(b=>b.onclick=async()=>{photos.splice(Number(b.dataset.index),1);photoIndex=0;await savePhotoLibrary();renderPhotoGrid();renderPhoto();});}
     async function savePhotoLibrary(){try{await photoStore('readwrite',s=>s.put({photos,avatars},'data'));el('photoStatus').textContent='Saved on this device.';}catch(e){el('photoStatus').textContent='Could not save photos: '+e.message;}}
     async function resizePhoto(file,max){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const ratio=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82);}finally{URL.revokeObjectURL(url);}}
     el('photoFiles').onchange=async e=>{let failed=0;for(const file of Array.from(e.target.files).slice(0,Math.max(0,80-photos.length))){try{photos.push({src:await resizePhoto(file,1440)});}catch{failed++;}}await savePhotoLibrary();if(failed)el('photoStatus').textContent+=` ${failed} files could not be decoded.`;renderPhoto();renderPhotoGrid();e.target.value='';};
@@ -2834,7 +2835,75 @@ const auth = getAuth(firebaseApp);
     ['pointerdown','keydown','touchstart'].forEach(n=>document.addEventListener(n,()=>{lastActivity=Date.now();},{passive:true}));
     setInterval(()=>{if(photos.length){photoIndex=(photoIndex+1)%photos.length;renderPhoto();}},30000);
     setInterval(()=>{if(matchMedia('(min-width:701px) and (orientation:landscape)').matches&&Date.now()-lastActivity>=300000&&!document.querySelector('.panel.open')&&!document.querySelector('.alert-popup-backdrop.open')&&!el('photoScreen').classList.contains('open'))startPhotos();},10000);
-    photoStore('readonly',s=>s.get('data')).then(data=>{if(data){photos=data.photos||[];avatars=data.avatars||{};}renderPhoto();renderDashKids();renderPersonFilter();}).catch(()=>{el('photoStatus').textContent='Local photo storage unavailable.';});
+    const photoReady=photoStore('readonly',s=>s.get('data')).then(data=>{if(data){photos=data.photos||[];avatars=data.avatars||{};}renderPhoto();renderDashKids();renderPersonFilter();}).catch(()=>{el('photoStatus').textContent='Local photo storage unavailable.';});
+    // Private Drive folder: OAuth token stays in memory; only resized images persist locally.
+    const driveFolder='1v4LI3uKNLOaoVSXldAnJIbx4UyNpuXbN';
+    const driveClientId='314431126631-bijq55bmr43m4j6r2nli4993mclmuf40.apps.googleusercontent.com';
+    const driveScope='https://www.googleapis.com/auth/drive.readonly';
+    let driveToken='',driveExpiry=0,driveBusy=false,driveGeneration=0;
+    const driveStatus=msg=>{el('driveStatus').textContent=msg;};
+    async function driveFetch(url,token){
+      const r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+      if(r.status===401){driveToken='';driveExpiry=0;throw new Error('Authorization expired. Tap Connect again.');}
+      if(!r.ok)throw new Error('Google Drive HTTP '+r.status+'; verify API, account and folder permissions.');
+      return r;
+    }
+    async function syncDrive(){
+      if(driveBusy)return;
+      if(!driveToken||Date.now()>=driveExpiry){driveStatus('Connect Google Drive to refresh. Cached photos remain available.');return;}
+      driveBusy=true;const generation=driveGeneration,token=driveToken;
+      driveStatus('Checking Google Drive folder…');
+      try{
+        await photoReady;
+        let files=[],page='';
+        do{
+          const q=new URLSearchParams({q:`'${driveFolder}' in parents and trashed = false and mimeType contains 'image/'`,fields:'nextPageToken,files(id,name,mimeType,modifiedTime,size)',pageSize:'100',orderBy:'name'});
+          if(page)q.set('pageToken',page);
+          const data=await (await driveFetch('https://www.googleapis.com/drive/v3/files?'+q,token)).json();
+          files.push(...(data.files||[]));page=data.nextPageToken||'';
+        }while(page&&files.length<100);
+        const count=files.length;files=files.slice(0,100);
+        const previous=new Map(photos.filter(p=>p.driveId).map(p=>[p.driveId,p]));
+        const next=[];let skipped=0;
+        for(const f of files){
+          if(generation!==driveGeneration)return;
+          const old=previous.get(f.id);
+          if(old&&old.modifiedTime===f.modifiedTime){next.push(old);continue;}
+          if(Number(f.size)>25000000){skipped++;if(old)next.push(old);continue;}
+          try{
+            const blob=await (await driveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(f.id)+'?alt=media',token)).blob();
+            next.push({driveId:f.id,modifiedTime:f.modifiedTime,src:await resizePhoto(blob,1440)});
+          }catch(e){if(!driveToken)throw e;skipped++;if(old)next.push(old);}
+          driveStatus(`Loading Drive photos: ${next.length} / ${files.length}`);
+        }
+        if(generation!==driveGeneration)return;
+        // Shuffle the Drive collection; preserve manual imports and avatars.
+        for(let i=next.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next[i],next[j]]=[next[j],next[i]];}
+        photos=[...photos.filter(p=>!p.driveId),...next];photoIndex=0;
+        await savePhotoLibrary();renderPhoto();if(el('photosPanel').classList.contains('open'))renderPhotoGrid();
+        driveStatus(`${next.length} Drive photos cached. Last checked ${new Date().toLocaleTimeString()}.`+(skipped?` ${skipped} unavailable or unsupported.`:'')+(count>=100?' First 100 images maximum.':''));
+      }catch(e){if(generation===driveGeneration)driveStatus(e.message+' Cached photos retained.');}
+      finally{driveBusy=false;}
+    }
+    el('connectDrive').onclick=()=>{
+      if(driveBusy)return;
+      if(!window.google?.accounts?.oauth2){driveStatus('Google sign-in library unavailable. Reload the page and check internet access.');return;}
+      try{
+        const client=google.accounts.oauth2.initTokenClient({client_id:driveClientId,scope:driveScope,include_granted_scopes:false,
+          callback:r=>{if(r.error){driveStatus('Google authorization failed: '+r.error);return;}if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,driveScope)){driveStatus('Read-only Drive permission is required.');return;}driveToken=r.access_token;driveExpiry=Date.now()+Number(r.expires_in||3600)*1000-30000;syncDrive();},
+          error_callback:e=>driveStatus('Google sign-in did not complete: '+(e.type||'popup error'))});
+        client.requestAccessToken({prompt:'select_account'});
+      }catch(e){driveStatus(e.message);}
+    };
+    el('refreshDrive').onclick=syncDrive;
+    el('disconnectDrive').onclick=async()=>{
+      if(!confirm('Clear cached Google Drive photos from this device? Your Drive folder and manual photos will not be changed.'))return;
+      driveGeneration++;const token=driveToken;driveToken='';driveExpiry=0;
+      if(token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(token,()=>{});
+      await photoReady;photos=photos.filter(p=>!p.driveId);photoIndex=0;await savePhotoLibrary();renderPhoto();renderPhotoGrid();driveStatus('Disconnected. Drive cache cleared from this device.');
+    };
+    setInterval(()=>{if(driveToken)syncDrive();},900000);
+    photoReady.then(()=>{const n=photos.filter(p=>p.driveId).length;if(n)driveStatus(`${n} cached Drive photos. Connect to refresh the folder.`);});
     // ESPN unofficial team schedule feeds. Keep last successful data when disconnected.
     const sportTeams=[{id:'12',name:'Chiefs',league:'football/nfl',slug:'kc',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/kc.png'},{id:'25',name:'49ers',league:'football/nfl',slug:'sf',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/sf.png'},{id:'252',name:'BYU Cougars',league:'football/college-football',slug:'byu',logo:'https://a.espncdn.com/i/teamlogos/ncaa/500/252.png'}];
     let sportsData={};try{sportsData=JSON.parse(localStorage.getItem('greenSportsCacheV2')||'{}');}catch{}
