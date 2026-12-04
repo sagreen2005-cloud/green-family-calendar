@@ -1199,6 +1199,42 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
 <style>
 .dash-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1422;pointer-events:none}.photo-screen video{width:100%;height:100%;object-fit:contain;pointer-events:none}.dash-photo video[hidden],.photo-screen video[hidden],.dash-photo img[hidden],.photo-screen img[hidden]{display:none!important}.dash-photo-grid video{width:100%;height:100px;object-fit:contain;background:#000;border-radius:8px}.media-label{display:block;color:#b8cce0;font-size:12px;padding:4px 0}
 </style>
+<style>
+
+/* V2.6: brighter blue-gray palette, consistent readable calendar and panels */
+:root{color-scheme:light;--dash:#dbe5ef;--tile:#f8fafc;--edge:#bccddd;--light:#20364a;--sub:#465e73;--blue:#245f91;--mom:#b65d92;--dad:#5079a5;--family:#398578;--quade:#387fc5;--grayson:#8061ae;--easton:#62934f;--reese:#c46a78;--shadow:0 12px 35px #243d5429}
+body .sidebar,body.night-mode .sidebar{background:#edf3f8;border-color:var(--edge)}
+body .side-item,body.night-mode .side-item{color:#405b72}
+body .panel,body.night-mode .panel{box-shadow:0 12px 35px #243d5438}
+body .day-col,body .forecast-card,body .simple-item,body .chore-toolbar.clean,body .kid-chore-section,body .kid-chore-row,body .kid-summary-card,body .kid-checkoff-card,body .chore-admin-box,body .chore-bulk-bar,body .kid-chore-card,body .chore-row,body.night-mode .day-col,body.night-mode .forecast-card,body.night-mode .simple-item,body.night-mode .chore-toolbar.clean,body.night-mode .kid-chore-section,body.night-mode .kid-chore-row,body.night-mode .kid-summary-card,body.night-mode .kid-checkoff-card,body.night-mode .chore-bulk-bar,body.night-mode .chore-row{background:#f8fafc;color:var(--light);border-color:var(--edge)}
+body .kid-chore-section-title,body .kid-chore-status span,body .chore-chip,body.night-mode .kid-chore-section-title,body.night-mode .kid-chore-status span,body.night-mode .chore-chip{background:#e2ebf3;color:var(--sub)}
+body .kid-summary-lines span,body.night-mode .kid-summary-lines span,body.night-mode .family-title,body.night-mode .event-count,body.night-mode .forecast-day,body.night-mode .forecast-rain,body.night-mode .panel p,body.night-mode .chore-meta{color:var(--sub)}
+body .kid-summary-lines .earned-line strong,body.night-mode .kid-summary-lines .earned-line strong{color:#236c48}
+body .kid-chore-row.approved,body.night-mode .kid-chore-row.approved{background:#e3f2e8}
+body .kid-chore-row.done .kid-chore-name{color:#526579}
+body .kid-progress,.dash-progress{background:#cbd9e5}
+body input,body textarea,body select,body .control-btn,body .person-pill,body .kid-tab,body #dateRangeLabel,body.night-mode input,body.night-mode textarea,body.night-mode select,body.night-mode .control-btn,body.night-mode .person-pill{background:#fff;color:var(--light);border-color:#b6c8d9}
+body input::placeholder,body textarea::placeholder{color:#60768a}
+body .control-btn.active,body .control-btn.primary,body .person-pill.active,body .kid-tab.active,body .side-item.active,body.night-mode .control-btn.active,body.night-mode .control-btn.primary,body.night-mode .person-pill.active,body.night-mode .side-item.active{background:#d1e4f5;color:#184b78;border-color:#83a9c8}
+body .panel-actions button,body .parent-mode-btn,body .chore-week-controls button,body .chore-actions button,body .dash-photo-grid button,body .chore-bulk-bar button{background:#416b8e;color:white;border-color:#416b8e}
+body .chore-actions button.approve,body .chore-bulk-bar button.approve{background:#28734c;color:white}
+body .chore-actions button.danger,body .chore-bulk-bar button.danger,body .simple-item button{background:#a83d48;color:white}
+.dash-brand,.dash-title,.dash-action,.dash-day{color:#285778}
+.dash-event,.dash-kid{background:#eaf0f6;color:var(--light)}
+body .event-card{background:#edf3f8;color:#20364a;border-left-color:var(--member,#398578);border-top:1px solid #d0dde8;border-right:1px solid #d0dde8;border-bottom:1px solid #d0dde8;font-weight:700;font-size:14px}
+body .event-card.mom{background:#f6e9f1}body .event-card.dad{background:#e6eef7}body .event-card.quade{background:#e3effb}body .event-card.grayson{background:#eee8f6}body .event-card.easton{background:#eaf2e4}body .event-card.reese{background:#f8e9ec}body .event-card.family{background:#e2f1ed}
+body .event-person{background:#ffffffb8;color:#344b60}body .event-meta,body .event-time,body.night-mode .event-meta,body.night-mode .event-time{color:#40556a}
+.event-title .calendar-event-icon{display:inline-block;filter:saturate(.65);opacity:.9;margin-right:3px;font-size:.9em}
+.person-emoji,.person-pill img{filter:saturate(.75)}
+body .empty,body.night-mode .empty{color:#5a7185}
+body .alert-list-card{background:#fff1e6;color:#6d3520;border-color:#d99059}body .alert-list-title,body .alert-list-meta,body .alert-list-message{color:#6d3520}
+.sport-card{background:#f4e5e7;color:#59232c;border-color:#d0a2a8}.sport-card.byu{background:#e1ecfa;color:#204a79;border-color:#a2bddb}.sport-card small{color:#68444a}.sport-card.byu small{color:#345879}body .sport-card .sport-tv,body .sport-card.byu .sport-tv,body .sport-card .sport-tv.pending{color:inherit}
+.sport-detail-game{background:#eaf1f8;color:#20364a;border-color:var(--edge)}.sport-detail-game strong,#sportDetailPanel h3,.media-label{color:#285778}
+.dash-photo img,.dash-photo video{background:#b9c9d8}
+/* Keep the existing automatic dimming, including panels and the slideshow. */
+body.night-mode{background:#8698ab}body.night-mode #dashboard,body.night-mode .photo-screen{filter:brightness(.62)}body.night-mode .dash-calendar,body.night-mode .panel,body.night-mode .sidebar{filter:brightness(.68)}
+
+</style>
 </head>
 
 <body>
@@ -2073,7 +2109,7 @@ const auth = getAuth(firebaseApp);
               const detailIndex = state.eventDetails.push(e) - 1;
               return `
                 <div class="event-card ${e.person}" onclick="openEventDetail(${detailIndex})">
-                  <span class="event-title">${getPersonIcon(e.person)} ${escapeHtml(e.title)}</span>
+                  <span class="event-title"><span class="calendar-event-icon">${getPersonIcon(e.person)}</span> ${escapeHtml(e.title)}</span>
                   <div class="event-meta">
                     <span class="event-person">${escapeHtml(getEventPersonLabel(e))}</span>
                     ${e.start ? `<span class="event-time">${formatTime(e.start)} - ${formatTime(e.end)}</span>` : `<span class="event-time">All day</span>`}
@@ -2831,7 +2867,7 @@ const auth = getAuth(firebaseApp);
     }
 
     // Dashboard controls and local photo library. No new database permissions needed.
-    const dashColors={mom:'#f9a8d4',dad:'#93c5fd',quade:'#60a5fa',grayson:'#c4b5fd',easton:'#86efac',reese:'#fda4af',family:'#86efac'};
+    const dashColors={mom:'#b65d92',dad:'#5079a5',quade:'#387fc5',grayson:'#8061ae',easton:'#62934f',reese:'#c46a78',family:'#398578'};
     let photos=[], avatars={}, photoIndex=0, lastActivity=Date.now();
     const photoDB=new Promise((resolve,reject)=>{const r=indexedDB.open('green-family-photos-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('library');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
     function photoStore(mode,fn){return photoDB.then(db=>new Promise((resolve,reject)=>{const t=db.transaction('library',mode),r=fn(t.objectStore('library'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);}));}
