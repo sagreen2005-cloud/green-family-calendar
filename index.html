@@ -1195,6 +1195,8 @@ body .sport-card.byu .sport-tv {color:#dbeafe}.sport-card>div{min-width:0}.sport
 
 
 .sport-card{width:100%;text-align:left;font-family:inherit;cursor:pointer}.sport-card:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.sport-detail-game{background:#17283d;color:#e5edf7;border:1px solid #30465e;border-radius:12px;margin:8px 0;padding:12px;line-height:1.6}.sport-detail-game strong{color:#b8ddf1}#sportDetailPanel h3{color:#90d7ef;margin:18px 0 6px}
+
+.dash-display-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;margin-left:auto}.dash-display-controls button{min-height:44px;min-width:44px;white-space:nowrap;padding:8px 12px;border:1px solid #b7c9d9;border-radius:10px;background:#f8fafc;color:#285778;font-weight:700}.dash-display-controls #themeModeBtn{min-width:88px}.dash-display-controls #themeModeBtn.active{background:#e3edf5;border-color:#8daac2;color:#20364a}body.night-mode .dash-display-controls button{background:#2a3139;color:#b0c2d0;border-color:#46505a}body.night-mode .dash-display-controls #themeModeBtn.active{background:#39444e;color:#d7d5cf;border-color:#657482}@media(max-width:700px){.dash-display-controls{order:0}.dash-head>.dash-weather{order:1;flex:0 0 100%;min-width:0}.dash-display-controls{gap:5px}.dash-display-controls button{padding:6px 8px}.dash-display-controls #themeModeBtn{min-width:76px}}
 </style>
 <style>
 .dash-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1422;pointer-events:none}.photo-screen video{width:100%;height:100%;object-fit:contain;pointer-events:none}.dash-photo video[hidden],.photo-screen video[hidden],.dash-photo img[hidden],.photo-screen img[hidden]{display:none!important}.dash-photo-grid video{width:100%;height:100px;object-fit:contain;background:#000;border-radius:8px}.media-label{display:block;color:#b8cce0;font-size:12px;padding:4px 0}
@@ -1235,6 +1237,47 @@ body .alert-list-card{background:#fff1e6;color:#6d3520;border-color:#d99059}body
 body.night-mode{background:#8698ab}body.night-mode #dashboard,body.night-mode .photo-screen{filter:brightness(.62)}body.night-mode .dash-calendar,body.night-mode .panel,body.night-mode .sidebar{filter:brightness(.68)}
 
 </style>
+<style>
+
+/* V2.7: independent low-glare nighttime palette; no blanket dimming of UI. */
+body.night-mode{color-scheme:dark;--dash:#20262d;--tile:#2a3139;--edge:#414952;--light:#d7d5cf;--sub:#b0b3b4;--blue:#a1b8cb;--mom:#bb91a7;--dad:#91acc5;--family:#8db6a7;--quade:#88a9c8;--grayson:#ac9aba;--easton:#a1b58f;--reese:#c29a9e;--shadow:0 8px 24px #0004;background:var(--dash);color:var(--light)}
+body.night-mode #dashboard,body.night-mode .dash-calendar,body.night-mode .panel,body.night-mode .sidebar{filter:none}
+body.night-mode .sidebar{background:#252c34;border-color:var(--edge)}
+body.night-mode .panel{box-shadow:0 12px 35px #0005}
+body.night-mode .side-item{color:var(--sub)}
+body.night-mode :is(.day-col,.forecast-card,.simple-item,.chore-toolbar.clean,.kid-chore-section,.kid-chore-row,.kid-summary-card,.kid-checkoff-card,.chore-admin-box,.chore-bulk-bar,.kid-chore-card,.chore-row){background:var(--tile);color:var(--light);border-color:var(--edge)}
+body.night-mode :is(.kid-chore-section-title,.kid-chore-status span,.chore-chip,.dash-event,.dash-kid){background:#333b44;color:var(--light);border-color:var(--edge)}
+body.night-mode :is(input,textarea,select,.control-btn,.person-pill,.kid-tab,#dateRangeLabel){background:#252c34;color:var(--light);border-color:#505963}
+body.night-mode :is(input,textarea)::placeholder{color:#a4a9af}
+body.night-mode :is(.control-btn.active,.control-btn.primary,.person-pill.active,.kid-tab.active,.side-item.active){background:#3b4b58;color:#d1dce4;border-color:#657788;box-shadow:none}
+body.night-mode :is(.panel-actions button,.parent-mode-btn,.chore-week-controls button,.chore-actions button,.dash-photo-grid button,.chore-bulk-bar button){background:#3e505f;color:#e0ded7;border-color:#586c7b}
+body.night-mode :is(.chore-actions button.approve,.chore-bulk-bar button.approve){background:#39584b;color:#d4e3d8;border-color:#587769}
+body.night-mode :is(.chore-actions button.danger,.chore-bulk-bar button.danger,.simple-item button){background:#624148;color:#e7d3d3;border-color:#806069}
+body.night-mode :is(.dash-brand,.dash-title,.dash-action,.dash-day,#sportDetailPanel h3,.media-label){color:#b0c2d0}
+body.night-mode .event-card{background:#343e49;color:var(--light);border-color:var(--edge);border-left-color:var(--member,#8db6a7)}
+body.night-mode .event-card.mom{background:#483b46}body.night-mode .event-card.dad{background:#34434f}body.night-mode .event-card.quade{background:#344552}body.night-mode .event-card.grayson{background:#433e4e}body.night-mode .event-card.easton{background:#3b463b}body.night-mode .event-card.reese{background:#493d40}body.night-mode .event-card.family{background:#344740}
+body.night-mode .event-person{background:#ffffff0c;color:var(--light)}
+body.night-mode :is(.event-meta,.event-time,.empty,.kid-chore-status,.kid-chore-row.done .kid-chore-name){color:var(--sub)}
+body.night-mode :is(.calendar-event-icon,.person-emoji,.side-item span:first-child,.dash-avatar,.sport-card img,.weather-icon,.forecast-icon){filter:saturate(.48) brightness(.82);opacity:.92}
+body.night-mode :is(.kid-progress,.dash-progress){background:#414b54;border-color:var(--edge)}
+body.night-mode .dash-progress i{filter:saturate(.55) brightness(.9)}
+body.night-mode .kid-summary-lines .earned-line strong{color:#a6c4a7}
+body.night-mode .kid-chore-row.approved{background:#33473e}
+body.night-mode .sport-card{background:#49383e;color:#e1c9c6;border-color:#685158}
+body.night-mode .sport-card.byu{background:#344353;color:#d2deea;border-color:#51667a}
+body.night-mode .sport-card small,body.night-mode .sport-card.byu small{color:var(--sub)}
+body.night-mode .sport-detail-game{background:#333d47;color:var(--light);border-color:var(--edge)}
+body.night-mode .sport-detail-game strong{color:#c1d0da}
+body.night-mode .alert-list-card{background:#473c32;border-color:#8b6d51;color:#e0cbb3}
+body.night-mode :is(.alert-list-title,.alert-list-meta,.alert-list-message){color:#e0cbb3}
+body.night-mode .alert-popup{background:#69513a;border-color:#b19a7b;color:#f2e5d4;animation:none}
+body.night-mode .alert-popup-meta{background:#3f352d;border-color:#8b745d;color:#e9dac7}
+body.night-mode .alert-popup-actions button.secondary{background:#50463b;color:#e9dac7;border-color:#8b745d}
+body.night-mode :is(.dash-photo img,.dash-photo video){background:#20262d;filter:brightness(.65) saturate(.8)}
+body.night-mode .photo-screen{filter:brightness(.58) saturate(.8)}
+body.night-mode input[type=checkbox]{accent-color:#829daf}
+
+</style>
 </head>
 
 <body>
@@ -1256,7 +1299,7 @@ body.night-mode{background:#8698ab}body.night-mode #dashboard,body.night-mode .p
     </aside>
 
     <main class="main"><section id="dashboard" aria-label="Family dashboard">
-<header class="dash-head"><div><div class="dash-brand" id="dashBrand">GREEN FAMILY</div><div class="dash-clock" id="dashClock">--:--</div><div class="dash-date" id="dashDate"></div></div><div class="dash-weather" id="dashWeather" role="button" tabindex="0"><div><div class="dash-current" id="dashCurrent">--°F</div><div class="dash-date" id="dashLocation"></div></div><div class="dash-forecast" id="dashForecast"></div></div><button class="dash-action" id="dashFullscreen" title="Full screen">⛶</button></header>
+<header class="dash-head"><div><div class="dash-brand" id="dashBrand">GREEN FAMILY</div><div class="dash-clock" id="dashClock">--:--</div><div class="dash-date" id="dashDate"></div></div><div class="dash-weather" id="dashWeather" role="button" tabindex="0"><div><div class="dash-current" id="dashCurrent">--°F</div><div class="dash-date" id="dashLocation"></div></div><div class="dash-forecast" id="dashForecast"></div></div><div class="dash-display-controls"><button class="dash-action" id="dashFullscreen" title="Full screen">⛶</button><button class="dash-action" id="themeModeBtn" title="Auto night mode">🌙 Auto</button></div></header>
 <div class="dash-body"><section class="dash-tile dash-schedule"><div class="dash-title">Upcoming schedule <button class="dash-action" id="expandCalendar">Expand ↗</button></div><div class="dash-agenda" id="dashAgenda" tabindex="0" role="button" aria-label="Open full calendar"></div></section><div class="dash-right"><section class="dash-tile dash-photo" id="dashPhoto" role="button" tabindex="0" aria-label="Start family slideshow"><div class="photo-placeholder">Family memories<br><small>Add photos in parent Settings</small></div><img id="dashPhotoImage" alt="Family memory" hidden><video id="dashPhotoVideo" muted playsinline preload="metadata" hidden></video><div class="photo-caption">Family memories <span id="dashPhotoCount"></span></div></section><section class="dash-tile"><div class="dash-title">Weekly chores <button class="dash-action" id="expandChores">Open ↗</button></div><div class="dash-kids" id="dashKids"></div></section></div></div>
 <section class="dash-sports" id="dashSports" aria-label="Favorite teams"></section></section>
       <header class="topbar">
@@ -1276,7 +1319,6 @@ body.night-mode{background:#8698ab}body.night-mode #dashboard,body.night-mode .p
           <button class="control-btn" id="weekModeBtn">Week</button>
           <button class="control-btn primary" id="todayBtn">Today</button>
           <button class="control-btn" id="addAppEventBtn">Add Event</button>
-          <button class="control-btn" id="themeModeBtn" title="Auto night mode">🌙 Auto</button>
           <button class="control-btn" id="refreshBtn">Refresh</button>
         </div>
 
